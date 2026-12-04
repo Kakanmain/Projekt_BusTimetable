@@ -1,6 +1,9 @@
 package pl.polsl.bustimetable;
+
 import pl.polsl.bustimetable.controller.Controller;
 import pl.polsl.bustimetable.view.Window;
+
+import lombok.NoArgsConstructor;
 
 /**
  * Bus timetable application.
@@ -11,12 +14,8 @@ import pl.polsl.bustimetable.view.Window;
  * @author Bartosz Dyba
  * @version 1.2
  */
-public class BusTimetable {
-
-    /** Creates a new BusTimetable object. */
-    public BusTimetable() {
-    }
-    
+@NoArgsConstructor
+public class BusTimetable {   
     /**
      * Main method of application.
      * If no arguments are provided, the main menu is displayed.

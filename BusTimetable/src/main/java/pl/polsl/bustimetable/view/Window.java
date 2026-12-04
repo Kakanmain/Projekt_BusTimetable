@@ -5,6 +5,8 @@ import java.awt.Color;
 import javax.swing.table.DefaultTableModel;
 import pl.polsl.bustimetable.controller.Controller;
 
+import java.util.ArrayList;
+
 /**
  * Window responsible for displaying information to the user
  * through a graphical interface and receiving user input.
@@ -885,16 +887,16 @@ public class Window extends javax.swing.JFrame {
      * Handles clicking the button to show the bus stop timetable.
      * It gets the input from textFieldShowBusStopTimetable. 
      * If it is empty, it displays a warning by popupWarning and ends the method. 
-     * Gets a 2D array containing data of the desired bus stop from the controller.
-     * If the array is not null, it sets the model for the table 'timetable' with 
-     * data 'data' and column names in String[].
+     * Gets a 2D ArrayList containing data of the desired bus stop from the controller.
+     * If the list is not null, it creates a DefaultTableModel and adds
+     * the data row by row using a Vector.
      * Then it opens a new window and closes the previous one.
-     * If this array is null, it means that user
+     * If this list is null, it means that user
      * provided wrong bus stop name and program shows that by popupError.
      * 
      * AI-assisted code:
      * AI helped with using DefaultTableModel to display data
-     * from a 2D array in a JTable with specified column names.
+     * from a 2D ArrayList in a JTable with specified column names.
      * 
      * @param evt the event triggered by clicking the button
      */
@@ -906,13 +908,18 @@ public class Window extends javax.swing.JFrame {
             return;
         }
         
-        Object[][] data = controllerWindow.showBusStopTimetable(name);
+        ArrayList<ArrayList<Object>> data = controllerWindow.showBusStopTimetable(name);
 
         if (data != null) {
-            timetable.setModel(new DefaultTableModel(
-                data,
-                new String[]{"Bus line", "Departure times"}
-            ));
+            DefaultTableModel model = new DefaultTableModel();
+
+            model.addColumn("Bus line");
+            model.addColumn("Departure times");
+
+            for (ArrayList<Object> row : data) {
+                model.addRow(new java.util.Vector<>(row));
+            }
+            timetable.setModel(model);
 
             busStopNameToShow.setText("Showing timetable for bus stop: " + name);
 

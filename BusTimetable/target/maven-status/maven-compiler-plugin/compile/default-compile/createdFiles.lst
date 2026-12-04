@@ -6,6 +6,7 @@ pl\polsl\bustimetable\controller\package-info.class
 pl\polsl\bustimetable\BusTimetable.class
 pl\polsl\bustimetable\exceptions\BusTimetableException.class
 pl\polsl\bustimetable\package-info.class
+pl\polsl\bustimetable\model\BusStop$BusStopSorter.class
 pl\polsl\bustimetable\view\Window.class
 pl\polsl\bustimetable\view\package-info.class
 pl\polsl\bustimetable\controller\Controller.class

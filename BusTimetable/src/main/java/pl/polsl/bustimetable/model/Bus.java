@@ -6,15 +6,12 @@ import java.util.ArrayList;
 /**
  * Represents a bus with its name and departure times.
  * 
+ * @param busName Name of the bus line.
+ * @param departureTimes List of departure hours.
  * @author Bartosz Dyba
- * @version 1.1
+ * @version 1.3
  */
-public class Bus {
-    /** Name of the bus line. */
-    private String busName;
-    
-    /** List of departure hours. */
-    private ArrayList<Integer> departureTimes = new ArrayList<>();
+public record Bus(String busName, ArrayList<Integer> departureTimes) {
     
     /**
      * Creates a new bus with the entered name.
@@ -23,25 +20,16 @@ public class Bus {
      * @param name the name of the bus
      * @throws BusTimetableException if the name is empty or too long
      */
-    public Bus(String name) throws BusTimetableException {
-        if (name.isEmpty()) {
+    public Bus(String name){
+        if (name.isEmpty()){
             throw new BusTimetableException("Bus line cannot be empty!!!");
         }else if (name.length() > 3) {
             throw new BusTimetableException("Bus line name is too long!!!");
         }
         
-        this.busName = name;
+        this(name, new ArrayList<>());
     }
-    
-    /**
-     * Returns the name of the bus line.
-     * 
-     * @return name of the bus line
-     */
-    public String getBusName(){
-        return busName;
-    }
-    
+
     /**
      * Adds a departure time to the bus line.
      * Throws an exception if the time is outside the allowed range.
@@ -49,23 +37,10 @@ public class Bus {
      * @param time the departure time to add
      * @throws BusTimetableException if the time is not between 0 and 24
      */
-    public void addDepartureTime(int time) throws BusTimetableException {
-        if ((time > 24) || (time < 0)) {
-            throw new BusTimetableException("Time of departure must be between 0 and 24!!!");
+    public void addDepartureTime(int time){
+        if ((time > 23) || (time < 0)){
+            throw new BusTimetableException("Time of departure must be between 0 and 23!!!");
         }
         departureTimes.add(time);
-    }
-    
-    /**
-     * Returns a copy of the list of departure times.
-     * 
-     * AI helped with creating a copy of the ArrayList instead of
-     * returning the original list. This prevents other classes
-     * from directly modifying the original list of bus lines
-     * 
-     * @return A copy list of departure times
-     */
-    public ArrayList<Integer> getDepartureTimes() {
-        return new ArrayList<>(departureTimes);
     }
 }

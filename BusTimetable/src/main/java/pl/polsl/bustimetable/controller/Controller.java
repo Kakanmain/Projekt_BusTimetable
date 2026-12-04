@@ -1,6 +1,8 @@
 package pl.polsl.bustimetable.controller;
 
 import java.util.ArrayList;
+import lombok.*;
+
 import pl.polsl.bustimetable.model.BusStop;
 import pl.polsl.bustimetable.model.Bus;
 import pl.polsl.bustimetable.exceptions.BusTimetableException;
@@ -13,8 +15,10 @@ import pl.polsl.bustimetable.view.Window;
  * @author Bartosz Dyba
  * @version 1.2
  */
-public class Controller {
-    
+@Getter
+@Setter
+@NoArgsConstructor
+public class Controller {   
     /** List of all created bus stops. */
     private ArrayList<BusStop> busStops = new ArrayList<>();
     
@@ -29,36 +33,6 @@ public class Controller {
     
     /** Holds the Window object used for communication with the GUI. */
     private Window window;
-    
-    /** Creates a new Controller  object. */
-    public Controller() {}
-    
-    /**
-     * Saves argument to variable for further usage.
-     * 
-     * @param input argument given by user
-     */
-    public void setArg(String input){
-        arg = input;
-    }
-    
-    /**
-     * Returns argument given by user.
-     * 
-     * @return argument given by user
-     */
-    public String getArg(){
-        return arg;
-    }
-    
-    /**
-     * Sets the window used by the controller.
-     * 
-     * @param w the Window object used by the program
-     */
-    public void setWindow (Window w){
-        window  = w;
-    }
     
     /**
      * Adds departure time to currentBusLine.
@@ -115,7 +89,7 @@ public class Controller {
         boolean success = true;
         String busStopName = name;
         for (BusStop busStop : busStops) {
-            if(busStop.getBusStopName().equals(busStopName)){
+            if(busStop.busStopName().equals(busStopName)){
                 window.popupError("Bus stop already exists!!!");
                 return false;
             }
@@ -151,7 +125,7 @@ public class Controller {
             
             try{
             for (BusStop busStop : busStops) {
-                if(busStop.getBusStopName().equals(name)) break;
+                if(busStop.busStopName().equals(name)) break;
                 i++;
             }
             busStops.remove(i);
@@ -164,57 +138,63 @@ public class Controller {
     }
 
     /**
-     * Creates new 2D table with rows equal to number of bus lines
+     * Creates new 2D ArrayList with rows equal to number of bus lines
      * at the given bus stop and two columns (bus line | times of departure).
-     * Then it inputs bus lines and their time of departure to this 2D table.
+     * Then it inputs bus lines and their time of departure to this list.
      * 
      * AI-assisted code:
      * With complexity of javax.swing.table.DefaultTableModel,
      * AI helped create the code to prepare data for a JTable in Swing.
      * 
      * @param name the name of bus stop timetable to show
-     * @return 2D table data of bus lines with their times of departure
+     * @return 2D ArrayList of bus lines with their times of departure
      *         or null if the bus stop does not exist
      */
-    public Object[][] showBusStopTimetable(String name) {
+    public ArrayList<ArrayList<Object>> showBusStopTimetable(String name) {
         for (BusStop busStop : busStops) {
-            if (busStop.getBusStopName().equals(name)) {
-                Object[][] data = new Object[busStop.getBusLines().size()][2];
+            if (busStop.busStopName().equals(name)) {
+                ArrayList<ArrayList<Object>> data = new ArrayList<>();
 
-                int i = 0;
-                for (Bus bus : busStop.getBusLines()) {
+                for (Bus bus : busStop.buses()) {
                     StringBuilder message = new StringBuilder();
-                    
-                    for (int time : bus.getDepartureTimes()) {
-                       message.append(time).append(" ");
+
+                    for (int time : bus.departureTimes()) {
+                        message.append(time).append(" ");
                     }
 
-                    data[i][0] = bus.getBusName();
-                    data[i][1] = message.toString();
-                    i++;
+                    ArrayList<Object> row = new ArrayList<>();
+                    row.add(bus.busName());
+                    row.add(message.toString());
+
+                    data.add(row);
                 }
+
                 return data;
             }
-        }    
+        }
         return null;
     }
     
     /**
-     * Creates a list of all bus stop names.
-     * Uses StringBuilder to place each bus stop name under the other.
+     * Creates a sorted list of all bus stop names.
+     * Uses Stream API and lambda expressions to sort bus stops,
+     * extract their names and append them to StringBuilder.
      * 
      * AI-assisted code:
-     * As being new to java AI helped create for loop that iterates
-     * through the busStops list.
+     * Helped with using functional interface using lambda functions and .stream
      * 
-     * @return StringBuilder to correctly show in GUI
+     * @return StringBuilder to correctly show sorted bus stop names in GUI
      */
     public StringBuilder showBusStops(){
+        BusStop.BusStopSorter sorter = (first, second) -> first.busStopName().compareTo(second.busStopName());
+
         StringBuilder message = new StringBuilder();
-        for (BusStop busStop : busStops) {
-            message.append(busStop.getBusStopName());
-            message.append("\n");
-        }
+
+        busStops.stream()
+                .sorted((first, second) -> sorter.compare(first, second))
+                .map(busStop -> busStop.busStopName())
+                .forEach(name -> message.append(name).append("\n"));
+
         return message;
     }
 }
