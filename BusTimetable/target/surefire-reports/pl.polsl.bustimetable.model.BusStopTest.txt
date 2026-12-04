@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: pl.polsl.bustimetable.model.BusStopTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in pl.polsl.bustimetable.model.BusStopTest
