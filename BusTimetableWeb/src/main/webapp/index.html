@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Bus timetable</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+    <body>
+        <h1>Bus timetable</h1>
+        <hr>
+        <h2>Add bus stop, line, departure time</h2>
+        <form action="AddService" method="GET">
+            <p>Bus stop:<input type=text size=20 name=addBusStop></p>
+            <p>Bus line:<input type=text size=20 name=addBusLine></p>
+            <p>Departure time:<input type=text size=20 name=addDepartureTime></p>
+            <input type="submit" value="Add" />
+        </form>
+        <hr>
+        <h2>Delete bus stop</h2>
+        <form action="DeleteService" method="GET">
+            <p>Bus stop:<input type=text size=20 name=delBusStop></p>
+            <input type="submit" value="Delete" />
+        </form>
+        <hr>
+        <h2>Show bus stops</h2>
+        <form action="ShowBusStops">
+            <input type="submit" value="Show" />
+        </form>
+        <hr>
+        <h2>Show bus stop timetable</h2>
+        <form action="Timetable" method="GET">
+            <p>Bus stop:<input type=text size=20 name=busStop></p>
+            <input type="submit" value="Show" />
+        </form>
+    </body>
+</html>
